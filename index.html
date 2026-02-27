@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEBRON COMPUTER STORE</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#140018;
+    color:white;
+    overflow-x:hidden;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+
+#particles{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-1;
+    background:radial-gradient(circle at center,#2a0033,#140018);
+}
+
+
+header{
+    background:rgba(30,0,40,0.9);
+    padding:15px 50px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:#ff4da6;
+    text-shadow:0 0 15px #ff4da6;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    align-items:center;
+}
+
+nav ul li{
+    margin-left:25px;
+    position:relative;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#ff4da6;
+}
+
+.cart-count{
+    position:absolute;
+    top:-8px;
+    right:-12px;
+    background:#ff4da6;
+    color:black;
+    font-size:12px;
+    padding:2px 6px;
+    border-radius:50%;
+}
+
+
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h2{
+    font-size:55px;
+    border-right:3px solid #ff4da6;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation:typing 3s steps(22) forwards, blink .8s infinite;
+}
+
+@keyframes typing{
+    from{width:0}
+    to{width:22ch}
+}
+@keyframes blink{
+    50%{border-color:transparent}
+}
+
+.hero p{
+    margin-top:20px;
+    color:#ddd;
+}
+
+.btn{
+    margin-top:20px;
+    padding:10px 25px;
+    background:transparent;
+    border:2px solid #ff4da6;
+    color:#ff4da6;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#ff4da6;
+    color:black;
+    box-shadow:0 0 15px #ff4da6;
+}
+
+/* PRODUCTS */
+.products{
+    padding:120px 40px;
+    text-align:center;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin-top:40px;
+}
+
+.product{
+    background:#220022;
+    padding:20px;
+    border-radius:15px;
+    position:relative;
+    transition:0.2s;
+    transform-style:preserve-3d;
+}
+
+.product img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.product img:hover{
+    box-shadow:0 0 25px #ff4da6;
+}
+
+.price{
+    color:#ff4da6;
+    margin:10px 0;
+}
+
+
+.cart-modal{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:#2a0033;
+    padding:30px;
+    width:350px;
+    border-radius:15px;
+    transition:0.4s;
+    z-index:2000;
+}
+
+.cart-modal.active{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.cart-items{
+    max-height:200px;
+    overflow-y:auto;
+    margin-bottom:15px;
+}
+
+.cart-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.cart-img{
+    width:50px;
+    height:50px;
+    object-fit:cover;
+    border-radius:8px;
+    box-shadow:0 0 10px #ff4da6;
+}
+
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    z-index:1500;
+}
+
+.overlay.active{
+    display:block;
+}
+
+
+.lightbox{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    visibility:hidden;
+    transition:0.4s;
+    z-index:3000;
+}
+
+.lightbox img{
+    max-width:80%;
+    max-height:80%;
+    border-radius:15px;
+    box-shadow:0 0 30px #ff4da6;
+}
+
+.lightbox.active{
+    opacity:1;
+    visibility:visible;
+}
+
+
+.flyout{
+    position:fixed;
+    top:0;
+    right:-100%;
+    width:350px;
+    height:100%;
+    background:#2a0033;
+    padding:30px;
+    transition:0.5s;
+    z-index:2000;
+}
+
+.flyout.active{
+    right:0;
+}
+
+.close{
+    text-align:right;
+    cursor:pointer;
+    color:#ff4da6;
+}
+
+
+@media(max-width:1024px){
+    .product-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:600px){
+    .product-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+<div class="logo">KINGJAMES STORE</div>
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#products">Products</a></li>
+<li><a onclick="openAbout()">About</a></li>
+<li><a onclick="openContact()">Contact</a></li>
+<li>
+<a onclick="openCart()">🛒 Cart</a>
+<span class="cart-count" id="cartCount">0</span>
+</li>
+</ul>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h2>LEVEL UP YOUR GAME</h2>
+<p>Gaming gear.</p>
+<button class="btn" onclick="scrollToProducts()">Shop Now</button>
+</section>
+
+<section class="products" id="products">
+<h2>Featured Gear</h2>
+
+<div class="product-grid">
+
+<div class="product" onmousemove="tilt(event,this)" onmouseleave="resetTilt(this)">
+<img src="images/keyboard.jpg" onclick="openLightbox(this.src)">
+<h3>RGB Keyboard</h3>
+<p class="price">₱ 4,500</p>
+<button class="btn" onclick="addToCart('RGB Keyboard',79.99,'keyboard.jpg')">Add to Cart</button>
+</div>
+
+<div class="product" onmousemove="tilt(event,this)" onmouseleave="resetTilt(this)">
+<img src="images/mouse.jpg" onclick="openLightbox(this.src)">
+<h3>Gaming Mouse</h3>
+<p class="price">₱ 3,500</p>
+<button class="btn" onclick="addToCart('Gaming Mouse',49.99,'images/mouse.jpg')">Add to Cart</button>
+</div>
+
+<div class="product" onmousemove="tilt(event,this)" onmouseleave="resetTilt(this)">
+<img src="images/headset.jpg" onclick="openLightbox(this.src)">
+<h3>Gaming Headset</h3>
+<p class="price">₱ 5,500</p>
+<button class="btn" onclick="addToCart('Gaming Headset',69.99,'images/headset.jpg')">Add to Cart</button>
+</div>
+
+<div class="product" onmousemove="tilt(event,this)" onmouseleave="resetTilt(this)">
+<img src="images/monitor.jpg" onclick="openLightbox(this.src)">
+<h3>Ultra Monitor</h3>
+<p class="price">₱ 34,000</p>
+<button class="btn" onclick="addToCart('Ultra Monitor',299.99,'images/monitor.jpg')">Add to Cart</button>
+</div>
+
+</div>
+</section>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<div class="cart-modal" id="cartModal">
+<h3>Your Cart</h3>
+<div class="cart-items" id="cartItems"></div>
+<p><strong>Total: $<span id="totalPrice">0.00</span></strong></p>
+<br>
+<button class="btn" onclick="closeCart()">Close</button>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+<img id="lightboxImg">
+</div>
+
+<div class="flyout" id="aboutPanel">
+<div class="close" onclick="closeAbout()">✖</div>
+<h2>About</h2>
+<p style="margin-top:15px;">KINGJAMES is a pink cyberpunk gaming store built for elite players.</p>
+</div>
+
+<div class="flyout" id="contactPanel">
+<div class="close" onclick="closeContact()">✖</div>
+<h2>Contact</h2>
+<p style="margin-top:15px;">support@kingjames.com</p>
+<p>+639081004520</p>
+</div>
+
+<script>
+let cart=[];
+
+function addToCart(name,price,image){
+cart.push({name,price,image});
+updateCart();
+}
+
+function updateCart(){
+let items=document.getElementById("cartItems");
+let total=0;
+items.innerHTML="";
+cart.forEach((item,index)=>{
+total+=item.price;
+items.innerHTML+=`
+<div class="cart-item">
+<img src="${item.image}" class="cart-img">
+<div style="flex:1;">
+<div>${item.name}</div>
+<div>$${item.price.toFixed(2)}</div>
+</div>
+<button onclick="removeItem(${index})">❌</button>
+</div>`;
+});
+document.getElementById("totalPrice").innerText=total.toFixed(2);
+document.getElementById("cartCount").innerText=cart.length;
+}
+
+function removeItem(index){
+cart.splice(index,1);
+updateCart();
+}
+
+function openCart(){
+document.getElementById("cartModal").classList.add("active");
+document.getElementById("overlay").classList.add("active");
+}
+function closeCart(){
+document.getElementById("cartModal").classList.remove("active");
+document.getElementById("overlay").classList.remove("active");
+}
+
+function scrollToProducts(){
+document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+
+function openLightbox(src){
+document.getElementById("lightboxImg").src=src;
+document.getElementById("lightbox").classList.add("active");
+}
+function closeLightbox(){
+document.getElementById("lightbox").classList.remove("active");
+}
+
+function tilt(event,element){
+const rect=element.getBoundingClientRect();
+const x=event.clientX-rect.left;
+const y=event.clientY-rect.top;
+const centerX=rect.width/2;
+const centerY=rect.height/2;
+const rotateX=-(y-centerY)/15;
+const rotateY=(x-centerX)/15;
+element.style.transform=`rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+}
+function resetTilt(element){
+element.style.transform="rotateX(0) rotateY(0) scale(1)";
+}
+
+function openAbout(){document.getElementById("aboutPanel").classList.add("active");}
+function closeAbout(){document.getElementById("aboutPanel").classList.remove("active");}
+function openContact(){document.getElementById("contactPanel").classList.add("active");}
+function closeContact(){document.getElementById("contactPanel").classList.remove("active");}
+
+
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let particles=[];
+for(let i=0;i<80;i++){
+particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2,d:Math.random()*1});
+}
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#ff4da6";
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+p.y+=p.d;
+if(p.y>canvas.height)p.y=0;
+});
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
